@@ -11,7 +11,7 @@ function App() {
 
     return (
         <Router basename={import.meta.env.BASE_URL}>
-            <header className="header bg-[#111517] border-b border-blue-400">
+            <header className="header sticky top-0 z-10 bg-[#111517] border-b border-blue-400">
                 <nav className="w-full mx-auto sm:max-w-[540px] md:max-w-[600px] lg:max-w-[1066px] flex justify-between">
                     <div className="flex items-center">
                         <Link to="/" className="py-2 font-medium text-white text-base sm:text-lg">
