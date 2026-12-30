@@ -1,4 +1,7 @@
+import type { ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import Button from '../components/Button'
 import Card from '../components/Card'
 import Form from '../components/Form'
 import Select from '../components/Select'
@@ -9,6 +12,13 @@ const hasExams = Object.keys(exams).length > 0
 
 const Home = () => {
     const { t } = useTranslation('global')
+    const navigate = useNavigate()
+
+    const handleSubmit: ComponentProps<typeof Form>['handleSubmit'] = (event) => {
+        event.preventDefault()
+        const exam = String(new FormData(event.currentTarget).get('exam'))
+        navigate(`/evaluation/${encodeURIComponent(exam)}`)
+    }
 
     return (
         <Card className="mx-auto max-w-xl">
@@ -17,13 +27,18 @@ const Home = () => {
             </Card.Header>
             <Card.Body>
                 {hasExams ? (
-                    <Form>
+                    <Form handleSubmit={handleSubmit}>
                         <Select
                             name="exam"
                             label={t('home.exam')}
                             values={exams}
                             placeholder={t('home.select')}
                             required
+                        />
+                        <Button
+                            text={t('home.submit')}
+                            type="submit"
+                            className="min-h-11 bg-blue-600 text-white hover:bg-blue-500"
                         />
                     </Form>
                 ) : (

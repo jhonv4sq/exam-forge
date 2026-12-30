@@ -6,6 +6,16 @@
         "header": "Elige el examen que quieres estudiar",
         "exam": "Examen",
         "select": "Seleccionar...",
-        "empty": "No hay exámenes disponibles."
+        "empty": "No hay exámenes disponibles.",
+        "submit": "Comenzar"
+    },
+    "evaluation": {
+        "question": "Pregunta {{number}}",
+        "count_one": "{{count}} pregunta",
+        "count_other": "{{count}} preguntas",
+        "image": "Imagen de la pregunta {{number}}",
+        "loading": "Cargando preguntas...",
+        "not-found": "No se ha podido cargar este examen.",
+        "back": "Volver al inicio"
     }
 }

@@ -6,6 +6,16 @@
         "header": "Choose the exam you want to study",
         "exam": "Exam",
         "select": "Select...",
-        "empty": "There are no exams available."
+        "empty": "There are no exams available.",
+        "submit": "Start"
+    },
+    "evaluation": {
+        "question": "Question {{number}}",
+        "count_one": "{{count}} question",
+        "count_other": "{{count}} questions",
+        "image": "Image for question {{number}}",
+        "loading": "Loading questions...",
+        "not-found": "This exam could not be loaded.",
+        "back": "Back to home"
     }
 }

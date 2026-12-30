@@ -2,6 +2,7 @@ import './css/App.css'
 import { useTranslation } from 'react-i18next'
 import { BrowserRouter as Router, Link, Route, Routes } from 'react-router-dom'
 import Button from './components/Button'
+import Evaluation from './views/Evaluation'
 import Home from './views/Home'
 
 function App() {
@@ -41,6 +42,7 @@ function App() {
                 <div className="wrappers">
                     <Routes>
                         <Route path="/" element={<Home />} />
+                        <Route path="/evaluation/:exam" element={<Evaluation />} />
                     </Routes>
                 </div>
             </section>
