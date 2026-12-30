@@ -16,6 +16,22 @@
         "image": "Imagen de la pregunta {{number}}",
         "loading": "Cargando preguntas...",
         "not-found": "No se ha podido cargar este examen.",
-        "back": "Volver al inicio"
+        "back": "Volver al inicio",
+        "filtered_one": "{{visible}} de {{count}} pregunta",
+        "filtered_other": "{{visible}} de {{count}} preguntas",
+        "menu": "Filtrar preguntas",
+        "type": "Tipo de pregunta",
+        "all-types": "Todos los tipos",
+        "types": {
+            "single": "Opción única",
+            "multiple": "Opción múltiple",
+            "boolean": "Verdadero o falso",
+            "sortable": "Ordenar",
+            "draggable": "Arrastrar y soltar",
+            "hotspot": "Hotspot"
+        },
+        "number": "Número de pregunta",
+        "number-example": "Ej.: 25",
+        "no-results": "Ninguna pregunta coincide con los filtros."
     }
 }

@@ -11,6 +11,12 @@
         max(1rem, env(safe-area-inset-left));
 }
 
+/* Below the header: its buttons (2.75rem), padding (0.5rem) and border */
+.sidebar {
+    top: calc(3.25rem + 1px + env(safe-area-inset-top));
+    padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+}
+
 .wrappers {
     width: 100%;
     max-width: 1280px;

@@ -1,5 +1,8 @@
 export type Question = {
     question: string
+    options: {
+        type: string
+    }
 }
 
 /** Questions by number, in the order they appear in the exam */

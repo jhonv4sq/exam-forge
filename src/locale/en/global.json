@@ -16,6 +16,22 @@
         "image": "Image for question {{number}}",
         "loading": "Loading questions...",
         "not-found": "This exam could not be loaded.",
-        "back": "Back to home"
+        "back": "Back to home",
+        "filtered_one": "{{visible}} of {{count}} question",
+        "filtered_other": "{{visible}} of {{count}} questions",
+        "menu": "Filter questions",
+        "type": "Question type",
+        "all-types": "All types",
+        "types": {
+            "single": "Single choice",
+            "multiple": "Multiple choice",
+            "boolean": "True or false",
+            "sortable": "Sortable",
+            "draggable": "Drag and drop",
+            "hotspot": "Hotspot"
+        },
+        "number": "Question number",
+        "number-example": "E.g. 25",
+        "no-results": "No questions match the filters."
     }
 }
