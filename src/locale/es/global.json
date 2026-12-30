@@ -1,5 +1,11 @@
 {
     "navbar": {
         "home": "Inicio"
+    },
+    "home": {
+        "header": "Elige el examen que quieres estudiar",
+        "exam": "Examen",
+        "select": "Seleccionar...",
+        "empty": "No hay exámenes disponibles."
     }
 }
