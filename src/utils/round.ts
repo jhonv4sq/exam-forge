@@ -8,6 +8,8 @@ export type Round = {
     failed: string[]
 }
 
+const EXAM_QUESTIONS = 30
+
 export const createRound = (numbers: string[]): Round => ({ numbers, index: 0, failed: [] })
 
 export const shuffle = <T>(items: T[]): T[] => {
@@ -19,6 +21,11 @@ export const shuffle = <T>(items: T[]): T[] => {
     }
 
     return shuffled
+}
+
+/** Random questions of an exam simulation, or all of them if there are not enough */
+export const createExamRound = (numbers: string[]): Round => {
+    return createRound(shuffle(numbers).slice(0, EXAM_QUESTIONS))
 }
 
 /** Points out of 100: every correct answer is worth 100 / number of questions */

@@ -15,6 +15,8 @@ type AnswerFormProps = {
     /** In a round the first answer is final and, once given, this button goes to the next question */
     nextText?: string
     onNext?: (isCorrect: boolean) => void
+    /** Hides the solution and the result: the user answers and goes to the next question */
+    isExam?: boolean
 }
 
 const PANEL = 'rounded-xl bg-gray-900/85 p-4 text-left shadow-lg sm:p-6'
@@ -36,7 +38,7 @@ const getGaps = (question: Question, response: Response): Record<string, string>
 }
 
 /** A question with its controls, its result and its solution */
-const AnswerForm = ({ exam, number, question, nextText, onNext }: AnswerFormProps) => {
+const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }: AnswerFormProps) => {
     const { t } = useTranslation('global')
     const [response, setResponse] = useState(() => getEmptyResponse(question))
     const [isAnswered, setIsAnswered] = useState(false)
@@ -64,7 +66,8 @@ const AnswerForm = ({ exam, number, question, nextText, onNext }: AnswerFormProp
         setIsSolutionShown(!isSolutionShown)
     }
 
-    const mainButton = !isAnswered
+    const canContinue = isAnswered || isExam
+    const mainButton = !canContinue
         ? { text: t('question.check'), onClick: check }
         : onNext
           ? { text: nextText, onClick: () => onNext(isCorrect) }
@@ -115,11 +118,13 @@ const AnswerForm = ({ exam, number, question, nextText, onNext }: AnswerFormProp
                             onClick={(event) => event.detail < 2 && mainButton.onClick()}
                         />
                     )}
-                    <Button
-                        text={t(isSolutionShown ? 'question.hide-answer' : 'question.show-answer')}
-                        className="min-h-11 border-white/30! text-white hover:bg-white/10"
-                        onClick={toggleSolution}
-                    />
+                    {!isExam && (
+                        <Button
+                            text={t(isSolutionShown ? 'question.hide-answer' : 'question.show-answer')}
+                            className="min-h-11 border-white/30! text-white hover:bg-white/10"
+                            onClick={toggleSolution}
+                        />
+                    )}
                 </div>
             </div>
             <div role="status">

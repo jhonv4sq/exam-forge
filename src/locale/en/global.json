@@ -2,7 +2,9 @@
     "navbar": {
         "home": "Home",
         "evaluation": "Questions",
-        "study": "Study"
+        "study": "Study",
+        "exam": "Start exam",
+        "exam-short": "Exam"
     },
     "home": {
         "header": "Choose the exam you want to study",

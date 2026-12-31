@@ -2,7 +2,9 @@
     "navbar": {
         "home": "Inicio",
         "evaluation": "Preguntas",
-        "study": "Estudiar"
+        "study": "Estudiar",
+        "exam": "Comenzar examen",
+        "exam-short": "Examen"
     },
     "home": {
         "header": "Elige el examen que quieres estudiar",

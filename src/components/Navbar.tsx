@@ -17,7 +17,8 @@ const Navbar = ({ menu, children }: NavbarProps) => {
     return (
         <header className="header sticky top-0 z-20 bg-[#111517] border-b border-blue-400">
             <nav className="w-full mx-auto sm:max-w-[540px] md:max-w-[600px] lg:max-w-[1066px] flex justify-between">
-                <div className="flex min-w-0 items-center gap-2">
+                {/* On very narrow screens the options scroll instead of covering the languages */}
+                <div className="flex min-w-0 items-center gap-1 max-sm:overflow-x-auto sm:gap-2">
                     {menu}
                     <Link to="/" className="py-2 font-medium text-white text-base sm:text-lg">
                         {t('navbar.home')}
@@ -28,7 +29,7 @@ const Navbar = ({ menu, children }: NavbarProps) => {
                     <li>
                         <Button
                             text="ES"
-                            className="min-h-11 bg-transparent text-gray-400"
+                            className="min-h-11 bg-transparent text-gray-400 max-sm:px-2.5!"
                             disabled={language === 'es'}
                             onClick={() => i18n.changeLanguage('es')}
                         />
@@ -36,7 +37,7 @@ const Navbar = ({ menu, children }: NavbarProps) => {
                     <li>
                         <Button
                             text="EN"
-                            className="min-h-11 bg-transparent text-gray-400"
+                            className="min-h-11 bg-transparent text-gray-400 max-sm:px-2.5!"
                             disabled={language === 'en'}
                             onClick={() => i18n.changeLanguage('en')}
                         />

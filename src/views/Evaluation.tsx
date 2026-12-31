@@ -11,7 +11,7 @@ import QuestionCard from '../components/QuestionCard'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
 import askRound from '../utils/askRound'
-import { createRound, shuffle } from '../utils/round'
+import { createExamRound, createRound, shuffle } from '../utils/round'
 import useExam from '../utils/useExam'
 
 const MENU_ID = 'evaluation-menu'
@@ -77,8 +77,13 @@ const Evaluation = () => {
         changeFilters({ number: value.replace(/\D/g, '').replace(/^0+/, '') })
     }
 
+    const numbers = questions.map(([number]) => number)
+
+    const startExam = () => {
+        navigate(`/exam/${encodeURIComponent(name)}`, { state: createExamRound(numbers) })
+    }
+
     const startRound = async () => {
-        const numbers = questions.map(([number]) => number)
         const options = await askRound(t, numbers.length)
         if (!options) return
 
@@ -116,12 +121,19 @@ const Evaluation = () => {
             >
                 <Button
                     text={t('navbar.study')}
-                    className="min-h-11 px-2! py-0! text-base text-white disabled:opacity-60 sm:ml-2 sm:text-lg"
+                    className="min-h-11 px-1.5! py-0! text-base text-white disabled:opacity-60 sm:ml-2 sm:px-2! sm:text-lg"
                     disabled={!exam}
                     onClick={startRound}
                 />
-                {/* Room for two more options of 44px each */}
-                <div className="w-22 shrink" />
+                <Button
+                    className="min-h-11 px-1.5! py-0! text-base whitespace-nowrap text-white disabled:opacity-60 sm:px-2! sm:text-lg"
+                    aria-label={t('navbar.exam')}
+                    disabled={!exam}
+                    onClick={startExam}
+                >
+                    <span className="sm:hidden">{t('navbar.exam-short')}</span>
+                    <span className="max-sm:hidden">{t('navbar.exam')}</span>
+                </Button>
             </Navbar>
             <Sidebar
                 id={MENU_ID}
