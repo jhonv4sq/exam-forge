@@ -79,13 +79,16 @@
         "order": "¿En qué orden quieres las preguntas?",
         "random": "Orden aleatorio",
         "sorted": "En orden",
-        "how-many": "¿Cuántas preguntas quieres responder? (de 1 a {{total}})",
+        "how-many": "Cantidad (1 a {{total}})",
         "invalid-count": "Escribe un número entre 1 y {{total}}.",
         "start": "Empezar",
         "cancel": "Cancelar",
         "progress": "{{current}} de {{total}}",
         "next": "Siguiente pregunta",
-        "finish": "Ver puntuación"
+        "finish": "Ver puntuación",
+        "batch": "Lote de preguntas",
+        "batch-name": "{{first}} a {{last}} ({{count}})",
+        "enable-count": "Indicar el número de preguntas"
     },
     "score": {
         "title": "Puntuación",

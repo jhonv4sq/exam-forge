@@ -9,6 +9,7 @@ export type Round = {
 }
 
 const EXAM_QUESTIONS = 30
+const BATCH_SIZE = 50
 
 export const createRound = (numbers: string[]): Round => ({ numbers, index: 0, failed: [] })
 
@@ -21,6 +22,13 @@ export const shuffle = <T>(items: T[]): T[] => {
     }
 
     return shuffled
+}
+
+/** Questions in groups of 50, in order. The last group has the ones that are left */
+export const getBatches = (numbers: string[]): string[][] => {
+    return Array.from({ length: Math.ceil(numbers.length / BATCH_SIZE) }, (_, index) =>
+        numbers.slice(index * BATCH_SIZE, (index + 1) * BATCH_SIZE),
+    )
 }
 
 /** Random questions of an exam simulation, or all of them if there are not enough */

@@ -79,13 +79,16 @@
         "order": "In what order do you want the questions?",
         "random": "Random order",
         "sorted": "In order",
-        "how-many": "How many questions do you want to answer? (1 to {{total}})",
+        "how-many": "How many (1 to {{total}})",
         "invalid-count": "Enter a number between 1 and {{total}}.",
         "start": "Start",
         "cancel": "Cancel",
         "progress": "{{current}} of {{total}}",
         "next": "Next question",
-        "finish": "See score"
+        "finish": "See score",
+        "batch": "Batch of questions",
+        "batch-name": "{{first}} to {{last}} ({{count}})",
+        "enable-count": "Set the number of questions"
     },
     "score": {
         "title": "Score",

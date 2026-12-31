@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Swal, { type SweetAlertIcon } from 'sweetalert2'
 
@@ -14,6 +14,13 @@ type SweetAlertProps = {
     /** Always called when it closes, before onConfirm: stop rendering the dialog here */
     onClose: () => void
     children?: ReactNode
+}
+
+/** Escape closes an open list first, without reaching the dialog */
+const keepEscapeInList = (event: KeyboardEvent) => {
+    const isListOpen = CSS.supports('selector(:open)') && (event.target as Element).closest('select:open')
+
+    if (event.key === 'Escape' && isListOpen) event.stopPropagation()
 }
 
 /** SweetAlert dialog with React content. It is open while it is rendered */
@@ -84,6 +91,9 @@ const SweetAlert = ({
         <form
             noValidate
             className="grid gap-5 text-left text-base"
+            // The error message goes away when something changes
+            onChange={() => Swal.resetValidationMessage()}
+            onKeyDown={keepEscapeInList}
             onSubmit={(event) => {
                 event.preventDefault()
                 Swal.clickConfirm()
