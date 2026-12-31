@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import Swal from 'sweetalert2'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Input from '../components/Input'
@@ -9,6 +10,8 @@ import Navbar from '../components/Navbar'
 import QuestionCard from '../components/QuestionCard'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
+import askRound from '../utils/askRound'
+import { createRound, shuffle } from '../utils/round'
 import useExam from '../utils/useExam'
 
 const MENU_ID = 'evaluation-menu'
@@ -20,6 +23,7 @@ const Evaluation = () => {
     const { t } = useTranslation('global')
     const { exam: name = '' } = useParams()
     const { hash } = useLocation()
+    const navigate = useNavigate()
     const { exam, isLoading } = useExam(name)
     const [menuOpen, setMenuOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
     // Without an exam there is nothing to filter
@@ -46,6 +50,9 @@ const Evaluation = () => {
         requestAnimationFrame(() => requestAnimationFrame(scroll))
     }, [exam, hash])
 
+    // Leaving the view, for example with the back button, closes the dialog
+    useEffect(() => () => Swal.close(), [])
+
     const questions = Object.entries(exam ?? {})
     const isFiltered = Boolean(type || number)
     const visible = questions.filter(
@@ -68,6 +75,17 @@ const Evaluation = () => {
     const changeNumber = (value: string) => {
         // Digits only, without leading zeros, as in the numbers of the questions
         changeFilters({ number: value.replace(/\D/g, '').replace(/^0+/, '') })
+    }
+
+    const startRound = async () => {
+        const numbers = questions.map(([number]) => number)
+        const options = await askRound(t, numbers.length)
+        if (!options) return
+
+        const sorted = options.isRandom ? shuffle(numbers) : numbers
+        navigate(`/study/${encodeURIComponent(name)}`, {
+            state: createRound(sorted.slice(0, options.count)),
+        })
     }
 
     const navbar = (
@@ -96,8 +114,14 @@ const Evaluation = () => {
                     </Button>
                 }
             >
-                {/* Room for three more options of 44px each */}
-                <div className="w-33 shrink" />
+                <Button
+                    text={t('navbar.study')}
+                    className="min-h-11 px-2! py-0! text-base text-white disabled:opacity-60 sm:ml-2 sm:text-lg"
+                    disabled={!exam}
+                    onClick={startRound}
+                />
+                {/* Room for two more options of 44px each */}
+                <div className="w-22 shrink" />
             </Navbar>
             <Sidebar
                 id={MENU_ID}

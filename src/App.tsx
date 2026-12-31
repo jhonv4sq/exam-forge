@@ -3,6 +3,8 @@ import { BrowserRouter as Router, Route, Routes } from 'react-router-dom'
 import Evaluation from './views/Evaluation'
 import Home from './views/Home'
 import Question from './views/Question'
+import Score from './views/Score'
+import Study from './views/Study'
 
 function App() {
     return (
@@ -11,6 +13,8 @@ function App() {
                 <Route path="/" element={<Home />} />
                 <Route path="/evaluation/:exam" element={<Evaluation />} />
                 <Route path="/evaluation/:exam/:number" element={<Question />} />
+                <Route path="/study/:exam" element={<Study />} />
+                <Route path="/score/:exam" element={<Score />} />
             </Routes>
         </Router>
     )

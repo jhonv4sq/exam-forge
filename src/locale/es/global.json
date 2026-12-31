@@ -1,7 +1,8 @@
 {
     "navbar": {
         "home": "Inicio",
-        "evaluation": "Preguntas"
+        "evaluation": "Preguntas",
+        "study": "Estudiar"
     },
     "home": {
         "header": "Elige el examen que quieres estudiar",
@@ -70,5 +71,27 @@
         "move-down": "Bajar: {{step}}",
         "remove": "Quitar: {{step}}",
         "not-found": "No se ha encontrado esta pregunta."
+    },
+    "study": {
+        "setup-title": "Empezar a estudiar",
+        "order": "¿En qué orden quieres las preguntas?",
+        "random": "Orden aleatorio",
+        "sorted": "En orden",
+        "how-many": "¿Cuántas preguntas quieres responder? (de 1 a {{total}})",
+        "invalid-count": "Escribe un número entre 1 y {{total}}.",
+        "start": "Empezar",
+        "cancel": "Cancelar",
+        "progress": "{{current}} de {{total}}",
+        "next": "Siguiente pregunta",
+        "finish": "Ver puntuación"
+    },
+    "score": {
+        "title": "Puntuación",
+        "out-of": "sobre 100",
+        "correct": "Acertadas",
+        "failed": "Falladas",
+        "perfect": "¡Has acertado todas las preguntas!",
+        "review": "Preguntas que debes repasar",
+        "repeat": "Repetir las falladas"
     }
 }
