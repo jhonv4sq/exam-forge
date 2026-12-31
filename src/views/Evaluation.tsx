@@ -1,17 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import Swal from 'sweetalert2'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Input from '../components/Input'
 import Layout from '../components/Layout'
 import Navbar from '../components/Navbar'
 import QuestionCard from '../components/QuestionCard'
+import RoundDialog from '../components/RoundDialog'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
-import askRound from '../utils/askRound'
-import { createExamRound, createRound, shuffle } from '../utils/round'
+import { createExamRound, type Round } from '../utils/round'
 import useExam from '../utils/useExam'
 
 const MENU_ID = 'evaluation-menu'
@@ -26,6 +25,7 @@ const Evaluation = () => {
     const navigate = useNavigate()
     const { exam, isLoading } = useExam(name)
     const [menuOpen, setMenuOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
+    const [isRoundDialogOpen, setIsRoundDialogOpen] = useState(false)
     // Without an exam there is nothing to filter
     const isMenuVisible = menuOpen && (isLoading || Boolean(exam))
     const hasScrolled = useRef(false)
@@ -49,9 +49,6 @@ const Evaluation = () => {
         scroll()
         requestAnimationFrame(() => requestAnimationFrame(scroll))
     }, [exam, hash])
-
-    // Leaving the view, for example with the back button, closes the dialog
-    useEffect(() => () => Swal.close(), [])
 
     const questions = Object.entries(exam ?? {})
     const isFiltered = Boolean(type || number)
@@ -83,14 +80,8 @@ const Evaluation = () => {
         navigate(`/exam/${encodeURIComponent(name)}`, { state: createExamRound(numbers) })
     }
 
-    const startRound = async () => {
-        const options = await askRound(t, numbers.length)
-        if (!options) return
-
-        const sorted = options.isRandom ? shuffle(numbers) : numbers
-        navigate(`/study/${encodeURIComponent(name)}`, {
-            state: createRound(sorted.slice(0, options.count)),
-        })
+    const startRound = (round: Round) => {
+        navigate(`/study/${encodeURIComponent(name)}`, { state: round })
     }
 
     const navbar = (
@@ -123,7 +114,7 @@ const Evaluation = () => {
                     text={t('navbar.study')}
                     className="min-h-11 px-1.5! py-0! text-base text-white disabled:opacity-60 sm:ml-2 sm:px-2! sm:text-lg"
                     disabled={!exam}
-                    onClick={startRound}
+                    onClick={() => setIsRoundDialogOpen(true)}
                 />
                 <Button
                     className="min-h-11 px-1.5! py-0! text-base whitespace-nowrap text-white disabled:opacity-60 sm:px-2! sm:text-lg"
@@ -160,6 +151,13 @@ const Evaluation = () => {
                     />
                 </div>
             </Sidebar>
+            {isRoundDialogOpen && (
+                <RoundDialog
+                    numbers={numbers}
+                    onStart={startRound}
+                    onClose={() => setIsRoundDialogOpen(false)}
+                />
+            )}
         </>
     )
 

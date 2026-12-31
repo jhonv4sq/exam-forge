@@ -13,6 +13,7 @@ type OptionGroupProps = {
     showKeys?: boolean
     /** Correct keys: only once the question has been checked */
     solution?: string[]
+    className?: string
 }
 
 const OptionGroup = ({
@@ -24,6 +25,7 @@ const OptionGroup = ({
     multiple = false,
     showKeys = false,
     solution,
+    className = '',
 }: OptionGroupProps) => {
     const { t } = useTranslation('global')
     const name = useId()
@@ -34,7 +36,7 @@ const OptionGroup = ({
     }
 
     return (
-        <fieldset disabled={Boolean(solution)} className="grid min-w-0 gap-2">
+        <fieldset disabled={Boolean(solution)} className={`grid min-w-0 gap-2 ${className}`}>
             <legend className={hideLegend ? 'sr-only' : 'mb-2 font-medium wrap-anywhere'}>{legend}</legend>
             {Object.entries(options).map(([key, text]) => {
                 const isChosen = value.includes(key)
