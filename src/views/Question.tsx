@@ -9,7 +9,7 @@ import Explanation from '../components/Explanation'
 import Layout from '../components/Layout'
 import Navbar from '../components/Navbar'
 import QuestionText from '../components/QuestionText'
-import { getControl, getEmptyResponse, grade, isComplete, type Response } from '../utils/grade'
+import { getControl, getEmptyResponse, getSolution, grade, isComplete, type Response } from '../utils/grade'
 import type { Question as QuestionData } from '../utils/loadExam'
 import useExam from '../utils/useExam'
 
@@ -40,13 +40,18 @@ const getGaps = (question: QuestionData, response: Response): Record<string, str
 const AnswerForm = ({ exam, number, question }: AnswerFormProps) => {
     const { t } = useTranslation('global')
     const [response, setResponse] = useState(() => getEmptyResponse(question))
-    const [isChecked, setIsChecked] = useState(false)
+    // Checked: the user's answer with its result. Revealed: the solution, without answering
+    const [status, setStatus] = useState<'answering' | 'checked' | 'revealed'>('answering')
+    const isAnswering = status === 'answering'
+    const isChecked = status === 'checked'
+    // The user's answer is kept, so it is there again when the solution is hidden
+    const shownResponse = status === 'revealed' ? getSolution(question) : response
     const { correct, total } = grade(question, response)
     const isCorrect = correct === total
 
     const retry = () => {
         setResponse(getEmptyResponse(question))
-        setIsChecked(false)
+        setStatus('answering')
     }
 
     return (
@@ -57,16 +62,18 @@ const AnswerForm = ({ exam, number, question }: AnswerFormProps) => {
                     exam={exam}
                     number={number}
                     text={question.question}
-                    gaps={getGaps(question, response)}
+                    gaps={getGaps(question, shownResponse)}
                 />
             </article>
             <div className={`${PANEL} grid gap-5`}>
-                <h2 className="font-bold text-blue-300">{t('question.answer')}</h2>
+                <h2 className="font-bold text-blue-300">
+                    {t(status === 'revealed' ? 'question.result-correct' : 'question.answer')}
+                </h2>
                 <AnswerArea
                     question={question}
-                    response={response}
+                    response={shownResponse}
                     onChange={setResponse}
-                    isChecked={isChecked}
+                    isChecked={!isAnswering}
                 />
                 {question.options.image && (
                     <details>
@@ -80,12 +87,21 @@ const AnswerForm = ({ exam, number, question }: AnswerFormProps) => {
                         />
                     </details>
                 )}
-                <Button
-                    text={t(isChecked ? 'question.retry' : 'question.check')}
-                    className="min-h-11 bg-blue-600 text-white hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-400"
-                    disabled={!isComplete(response)}
-                    onClick={isChecked ? retry : () => setIsChecked(true)}
-                />
+                <div className="grid gap-3 sm:grid-flow-col sm:auto-cols-fr">
+                    {status !== 'revealed' && (
+                        <Button
+                            text={t(isChecked ? 'question.retry' : 'question.check')}
+                            className="min-h-11 bg-blue-600 text-white hover:bg-blue-500 disabled:bg-slate-700 disabled:text-slate-400"
+                            disabled={!isComplete(response)}
+                            onClick={isChecked ? retry : () => setStatus('checked')}
+                        />
+                    )}
+                    <Button
+                        text={t(isAnswering ? 'question.show-answer' : 'question.hide-answer')}
+                        className="min-h-11 border-white/30! text-white hover:bg-white/10"
+                        onClick={() => setStatus(isAnswering ? 'revealed' : 'answering')}
+                    />
+                </div>
             </div>
             <div role="status">
                 {isChecked && (
@@ -97,7 +113,7 @@ const AnswerForm = ({ exam, number, question }: AnswerFormProps) => {
                     </p>
                 )}
             </div>
-            {isChecked && (
+            {!isAnswering && (
                 <div className={PANEL}>
                     <Explanation exam={exam} number={number} question={question} />
                 </div>

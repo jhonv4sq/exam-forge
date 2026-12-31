@@ -43,6 +43,8 @@
         "select": "Seleccionar...",
         "check": "Comprobar",
         "retry": "Reintentar",
+        "show-answer": "Ver respuesta",
+        "hide-answer": "Ocultar respuesta",
         "correct": "Correcta",
         "incorrect": "Incorrecta",
         "solution": "La correcta es:",

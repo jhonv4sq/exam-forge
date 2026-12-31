@@ -18,6 +18,7 @@ const MOVE_BUTTON =
 const SortableAnswer = ({ steps, response, onChange, solution }: SortableAnswerProps) => {
     const { t } = useTranslation('global')
     const isChecked = Boolean(solution)
+    const isCorrect = solution?.join() === response.join()
     const available = Object.keys(steps).filter((key) => !response.includes(key))
 
     const moveTo = (key: string, index: number) => {
@@ -61,7 +62,7 @@ const SortableAnswer = ({ steps, response, onChange, solution }: SortableAnswerP
                 onDrop={(event) => drop(event, response.length)}
                 className="grid gap-2 rounded-lg border border-dashed border-white/30 p-3"
             >
-                <h3 className="text-sm font-medium">{t('question.your-order')}</h3>
+                <h3 className="text-sm font-medium">{t(isCorrect ? 'question.correct-order' : 'question.your-order')}</h3>
                 {response.length === 0 && <p className="text-slate-400">{t('question.empty-order')}</p>}
                 <ol className="grid gap-2">
                     {response.map((key, index) => (
@@ -118,7 +119,7 @@ const SortableAnswer = ({ steps, response, onChange, solution }: SortableAnswerP
                     ))}
                 </ol>
             </div>
-            {solution && solution.join() !== response.join() && (
+            {solution && !isCorrect && (
                 <div>
                     <h3 className="mb-2 font-medium text-emerald-300">{t('question.correct-order')}</h3>
                     <ol className="grid gap-1">
