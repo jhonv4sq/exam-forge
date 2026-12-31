@@ -146,5 +146,13 @@
         "replace": "Abandon it and start another",
         "broken": "The exam has changed and some questions of this session are missing.",
         "back": "Back to the questions"
+    },
+    "speech": {
+        "listen-question": "Listen to question",
+        "listen-explanation": "Listen to explanation",
+        "stop": "Stop audio",
+        "no-voice": "It could not be read. This device may not have a voice for this language.",
+        "unavailable": "Text-to-speech is not available in this browser.",
+        "error": "Audio could not be played. Try again."
     }
 }

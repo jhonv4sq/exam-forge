@@ -1,31 +1,41 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { Question } from '../utils/loadExam'
+import type { SpeechController } from '../utils/useSpeechSynthesis'
 import ExamImage from './ExamImage'
+import SpeechButton from './SpeechButton'
 
 type ExplanationProps = {
     exam: string
     number: string
     question: Question
+    /** Language of the question */
+    language: string
+    speech: SpeechController
 }
 
 type SectionProps = {
     title: string
+    /** Next to the title */
+    action?: ReactNode
     children: ReactNode
 }
 
 // Title (URL)
 const REFERENCE = /^(.+) \((https?:\/\/\S+)\)$/
 
-const Section = ({ title, children }: SectionProps) => (
+const Section = ({ title, action, children }: SectionProps) => (
     <div className="min-w-0">
-        <h3 className="mb-1 font-bold text-blue-300">{title}</h3>
+        <div className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-2 ${action ? 'mb-3' : 'mb-1'}`}>
+            <h3 className="font-bold text-blue-300">{title}</h3>
+            {action}
+        </div>
         <div className="whitespace-pre-wrap wrap-anywhere">{children}</div>
     </div>
 )
 
 /** Everything that reveals the solution: show it only after answering */
-const Explanation = ({ exam, number, question }: ExplanationProps) => {
+const Explanation = ({ exam, number, question, language, speech }: ExplanationProps) => {
     const { t } = useTranslation('global')
     const { alert, explanation, incorrects_explanation, referencies, options } = question
     const references = referencies?.split('\n').filter(Boolean) ?? []
@@ -37,7 +47,21 @@ const Explanation = ({ exam, number, question }: ExplanationProps) => {
                     <Section title={t('question.alert')}>{alert}</Section>
                 </div>
             )}
-            {explanation && <Section title={t('question.explanation')}>{explanation}</Section>}
+            {explanation && (
+                <Section
+                    title={t('question.explanation')}
+                    action={
+                        <SpeechButton
+                            speech={speech}
+                            target="explanation"
+                            text={explanation}
+                            language={language}
+                        />
+                    }
+                >
+                    {explanation}
+                </Section>
+            )}
             {incorrects_explanation && (
                 <Section title={t('question.incorrects-explanation')}>{incorrects_explanation}</Section>
             )}

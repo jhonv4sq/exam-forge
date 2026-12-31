@@ -146,5 +146,13 @@
         "replace": "Abandonarla y empezar otra",
         "broken": "El examen ha cambiado y faltan preguntas de esta sesión.",
         "back": "Volver a las preguntas"
+    },
+    "speech": {
+        "listen-question": "Escuchar pregunta",
+        "listen-explanation": "Escuchar explicación",
+        "stop": "Detener audio",
+        "no-voice": "No se ha podido leer. Puede que este dispositivo no tenga una voz para este idioma.",
+        "unavailable": "La lectura en voz alta no está disponible en este navegador.",
+        "error": "No se pudo reproducir el audio. Inténtalo de nuevo."
     }
 }

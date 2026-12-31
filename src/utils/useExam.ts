@@ -1,14 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { loadExam, type Exam } from './loadExam'
+import { loadExam, type Exam, type LoadedExam } from './loadExam'
 
 type Loaded = {
     name: string
+    result: LoadedExam | null
+}
+
+type UseExam = {
     exam: Exam | null
+    /** Language of the questions on screen */
+    language: string
+    isLoading: boolean
 }
 
 /** Exam in the current language. Null if it does not exist */
-const useExam = (name: string): { exam: Exam | null; isLoading: boolean } => {
+const useExam = (name: string): UseExam => {
     const { i18n } = useTranslation('global')
     const language = i18n.resolvedLanguage ?? 'en'
     const [loaded, setLoaded] = useState<Loaded>()
@@ -18,8 +25,8 @@ const useExam = (name: string): { exam: Exam | null; isLoading: boolean } => {
 
         loadExam(name, language)
             .catch(() => null)
-            .then((exam) => {
-                if (!ignore) setLoaded({ name, exam })
+            .then((result) => {
+                if (!ignore) setLoaded({ name, result })
             })
 
         return () => {
@@ -30,7 +37,9 @@ const useExam = (name: string): { exam: Exam | null; isLoading: boolean } => {
     // While another language loads, the current one stays on screen
     const isLoading = loaded?.name !== name
 
-    return { exam: isLoading ? null : loaded.exam, isLoading }
+    const result = isLoading ? null : loaded.result
+
+    return { exam: result?.exam ?? null, language: result?.language ?? language, isLoading }
 }
 
 export default useExam

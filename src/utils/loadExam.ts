@@ -21,6 +21,12 @@ export type Question = {
 /** Questions by number, in the order they appear in the exam */
 export type Exam = Record<string, Question>
 
+export type LoadedExam = {
+    exam: Exam
+    /** Language of the questions, which may not be the requested one */
+    language: string
+}
+
 const files = import.meta.glob<Exam>('./exams/*/json/*.json', { import: 'default' })
 
 const images = import.meta.glob<string>('./exams/*/image/*', {
@@ -30,12 +36,17 @@ const images = import.meta.glob<string>('./exams/*/image/*', {
 })
 
 /** Loads an exam in the given language, or in the first one available. Null if it does not exist */
-export const loadExam = async (name: string, language: string): Promise<Exam | null> => {
+export const loadExam = async (name: string, language: string): Promise<LoadedExam | null> => {
     const folder = `./exams/${name}/json/`
     const paths = Object.keys(files).filter((path) => path.startsWith(folder))
     const path = paths.find((path) => path.endsWith(`-${language}.json`)) ?? paths[0]
 
-    return path ? files[path]() : null
+    if (!path) return null
+
+    return {
+        exam: await files[path](),
+        language: /-([a-z]{2})\.json$/.exec(path)?.[1] ?? language,
+    }
 }
 
 /** Address of an exam image. Only the file name of the path in the JSON is used */

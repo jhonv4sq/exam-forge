@@ -3,16 +3,20 @@ import { useTranslation } from 'react-i18next'
 import { getControl, getEmptyResponse, getSolution, grade, isComplete, type Response } from '../utils/grade'
 import type { Question } from '../utils/loadExam'
 import type { AnswerResult } from '../utils/progress'
+import useSpeechSynthesis from '../utils/useSpeechSynthesis'
 import AnswerArea from './answers/AnswerArea'
 import Button from './Button'
 import ExamImage from './ExamImage'
 import Explanation from './Explanation'
 import QuestionText from './QuestionText'
+import SpeechButton from './SpeechButton'
 
 type AnswerFormProps = {
     exam: string
     number: string
     question: Question
+    /** Language of the question */
+    language: string
     /** In a round the first answer is final and, once given, this button goes to the next question */
     nextText?: string
     onNext?: (result: AnswerResult) => void
@@ -39,8 +43,18 @@ const getGaps = (question: Question, response: Response): Record<string, string>
 }
 
 /** A question with its controls, its result and its solution */
-const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }: AnswerFormProps) => {
-    const { t } = useTranslation('global')
+const AnswerForm = ({
+    exam,
+    number,
+    question,
+    language,
+    nextText,
+    onNext,
+    isExam = false,
+}: AnswerFormProps) => {
+    const { t, i18n } = useTranslation('global')
+    // The language of the app changes before the question in that language is loaded
+    const speech = useSpeechSynthesis(`${i18n.resolvedLanguage}/${language}/${number}`)
     const [response, setResponse] = useState(() => getEmptyResponse(question))
     const [isAnswered, setIsAnswered] = useState(false)
     const [isSolutionShown, setIsSolutionShown] = useState(false)
@@ -57,18 +71,28 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
         setIsSolutionShown(true)
     }
 
+    const hideSolution = () => {
+        setIsSolutionShown(false)
+        if (speech.activeTarget === 'explanation') speech.stop()
+    }
+
     const retry = () => {
         setResponse(getEmptyResponse(question))
         setIsAnswered(false)
-        setIsSolutionShown(false)
+        hideSolution()
         setIsAssisted(false)
     }
 
     const toggleSolution = () => {
         if (!isAnswered) setIsAssisted(true)
-        // Outside a round, hiding the solution lets the user change the answer
-        if (isSolutionShown && !onNext) setIsAnswered(false)
-        setIsSolutionShown(!isSolutionShown)
+
+        if (isSolutionShown) {
+            // Outside a round, hiding the solution lets the user change the answer
+            if (!onNext) setIsAnswered(false)
+            hideSolution()
+        } else {
+            setIsSolutionShown(true)
+        }
     }
 
     const goToNext = () => {
@@ -85,7 +109,15 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
     return (
         <div className="mx-auto grid w-full max-w-4xl phone-landscape:max-w-none gap-4">
             <article className={PANEL}>
-                <h1 className="mb-3 text-lg font-bold text-blue-300">{t('question.title', { number })}</h1>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    <h1 className="text-lg font-bold text-blue-300">{t('question.title', { number })}</h1>
+                    <SpeechButton
+                        speech={speech}
+                        target="question"
+                        text={question.question}
+                        language={language}
+                    />
+                </div>
                 <QuestionText
                     exam={exam}
                     number={number}
@@ -148,7 +180,13 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
             </div>
             {isSolutionShown && (
                 <div className={PANEL}>
-                    <Explanation exam={exam} number={number} question={question} />
+                    <Explanation
+                        exam={exam}
+                        number={number}
+                        question={question}
+                        language={language}
+                        speech={speech}
+                    />
                 </div>
             )}
         </div>

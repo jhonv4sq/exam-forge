@@ -11,7 +11,7 @@ const Question = () => {
     const { t } = useTranslation('global')
     const { exam: name = '', number = '' } = useParams()
     const { state } = useLocation()
-    const { exam, isLoading } = useExam(name)
+    const { exam, language, isLoading } = useExam(name)
     const question = exam && Object.hasOwn(exam, number) ? exam[number] : null
 
     // Back to the list as it was: same filters and same question
@@ -36,7 +36,13 @@ const Question = () => {
                 </Card>
             )}
             {question && (
-                <AnswerForm key={`${name}/${number}`} exam={name} number={number} question={question} />
+                <AnswerForm
+                    key={`${name}/${number}`}
+                    exam={name}
+                    number={number}
+                    question={question}
+                    language={language}
+                />
             )}
         </Layout>
     )

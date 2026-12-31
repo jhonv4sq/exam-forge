@@ -24,7 +24,7 @@ const RoundQuiz = ({ isExam = false }: RoundQuizProps) => {
     const { exam: name = '' } = useParams()
     const navigate = useNavigate()
     const { state } = useLocation()
-    const { exam, isLoading } = useExam(name)
+    const { exam, language, isLoading } = useExam(name)
     const stored = useProgress(name)
     const { save, saveError } = useSaveProgress(name)
     const { activeRound, history } = stored.progress
@@ -113,6 +113,7 @@ const RoundQuiz = ({ isExam = false }: RoundQuizProps) => {
                         exam={name}
                         number={number}
                         question={question}
+                        language={language}
                         nextText={t(isLast ? 'study.finish' : 'study.next')}
                         onNext={goToNext}
                         isExam={isExam}

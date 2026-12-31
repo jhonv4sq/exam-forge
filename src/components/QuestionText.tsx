@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { IMAGE_LINE } from '../utils/speechText'
 import ExamImage from './ExamImage'
 
 type QuestionTextProps = {
@@ -9,8 +10,6 @@ type QuestionTextProps = {
     gaps?: Record<string, string>
 }
 
-// A line with nothing but an image path marks where the image goes
-const IMAGE_LINE = /^[ \t]*(\S+\.(?:png|jpe?g|gif|webp|svg))[ \t]*$/gim
 const GAP = /(\[[^\]\n]+\])/
 
 const QuestionText = ({ exam, number, text, gaps = {} }: QuestionTextProps) => {
