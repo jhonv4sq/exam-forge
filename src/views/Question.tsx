@@ -29,7 +29,7 @@ const Question = () => {
         <Layout navbar={<ExamNavbar evaluation={evaluation} />} className={question ? 'items-start' : ''}>
             {isLoading && <p role="status">{t('evaluation.loading')}</p>}
             {!isLoading && !question && (
-                <Card className="mx-auto max-w-xl">
+                <Card className="mx-auto max-w-xl phone-landscape:max-w-none">
                     <Card.Body>
                         <p>{t('question.not-found')}</p>
                     </Card.Body>

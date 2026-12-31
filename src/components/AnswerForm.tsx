@@ -74,7 +74,7 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
           : { text: t('question.retry'), onClick: retry }
 
     return (
-        <div className="mx-auto grid max-w-4xl gap-4">
+        <div className="mx-auto grid max-w-4xl phone-landscape:max-w-none gap-4">
             <article className={PANEL}>
                 <h1 className="mb-3 text-lg font-bold text-blue-300">{t('question.title', { number })}</h1>
                 <QuestionText

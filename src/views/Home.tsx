@@ -24,7 +24,7 @@ const Home = () => {
 
     return (
         <Layout navbar={<Navbar />}>
-            <Card className="mx-auto max-w-xl">
+            <Card className="mx-auto max-w-xl phone-landscape:max-w-none">
                 <Card.Header>
                     <h1 className="text-base font-bold uppercase">{t('home.header')}</h1>
                 </Card.Header>

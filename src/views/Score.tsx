@@ -29,7 +29,7 @@ const Score = () => {
 
     return (
         <Layout navbar={<ExamNavbar evaluation={evaluation} />}>
-            <Card className="mx-auto max-w-xl bg-gray-900/85!">
+            <Card className="mx-auto max-w-xl phone-landscape:max-w-none bg-gray-900/85!">
                 <Card.Header>
                     <h1 className="text-xl font-bold">{t('score.title')}</h1>
                 </Card.Header>

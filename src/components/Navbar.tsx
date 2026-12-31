@@ -16,7 +16,8 @@ const Navbar = ({ menu, children }: NavbarProps) => {
 
     return (
         <header className="header sticky top-0 z-20 bg-[#111517] border-b border-blue-400">
-            <nav className="w-full mx-auto sm:max-w-[540px] md:max-w-[600px] lg:max-w-[1066px] flex justify-between">
+            {/* Below lg it is as wide as the cards, to line up with them */}
+            <nav className="w-full mx-auto max-w-4xl phone-landscape:max-w-none lg:max-w-[1066px] flex justify-between">
                 {/* On very narrow screens the options scroll instead of covering the languages */}
                 <div className="flex min-w-0 items-center gap-1 max-sm:overflow-x-auto sm:gap-2">
                     {menu}
@@ -25,7 +26,7 @@ const Navbar = ({ menu, children }: NavbarProps) => {
                     </Link>
                     {children}
                 </div>
-                <ul className="text-sm flex">
+                <ul className="text-sm flex sm:max-lg:-mr-4">
                     <li>
                         <Button
                             text="ES"

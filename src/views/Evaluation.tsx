@@ -91,7 +91,7 @@ const Evaluation = () => {
             <Navbar
                 menu={
                     <Button
-                        className="min-h-11 px-2.5! py-0! text-white disabled:opacity-60"
+                        className="min-h-11 px-2.5! py-0! text-white disabled:opacity-60 sm:max-lg:-ml-3"
                         aria-label={t('evaluation.menu')}
                         aria-expanded={isMenuVisible}
                         aria-controls={MENU_ID}
@@ -191,7 +191,7 @@ const Evaluation = () => {
     if (!exam) {
         return (
             <Layout navbar={navbar}>
-                <Card className="mx-auto max-w-xl">
+                <Card className="mx-auto max-w-xl phone-landscape:max-w-none">
                     <Card.Body>
                         <p className="mb-4">{t('evaluation.not-found')}</p>
                         <Link to="/" className="font-medium text-blue-300 underline">
@@ -205,7 +205,7 @@ const Evaluation = () => {
 
     return (
         <Layout navbar={navbar} className={`items-start ${menuSpace}`}>
-            <div className="mx-auto grid max-w-4xl gap-4">
+            <div className="mx-auto grid max-w-4xl phone-landscape:max-w-none gap-4">
                 <header className="rounded-xl bg-gray-900/85 p-4 shadow-lg sm:p-6">
                     <h1 className="text-xl font-bold wrap-anywhere">{name}</h1>
                     <p role="status">

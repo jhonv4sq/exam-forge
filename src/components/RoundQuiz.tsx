@@ -49,7 +49,7 @@ const RoundQuiz = ({ isExam = false }: RoundQuizProps) => {
         <Layout navbar={<ExamNavbar evaluation={evaluation} />} className={question ? 'items-start' : ''}>
             {isLoading && <p role="status">{t('evaluation.loading')}</p>}
             {!isLoading && !question && (
-                <Card className="mx-auto max-w-xl">
+                <Card className="mx-auto max-w-xl phone-landscape:max-w-none">
                     <Card.Body>
                         <p>{t('question.not-found')}</p>
                     </Card.Body>
@@ -57,7 +57,7 @@ const RoundQuiz = ({ isExam = false }: RoundQuizProps) => {
             )}
             {question && (
                 <div className="grid gap-4">
-                    <div className="mx-auto grid w-full max-w-4xl gap-2 rounded-xl bg-gray-900/85 px-4 py-3 shadow-lg sm:px-6">
+                    <div className="mx-auto grid w-full max-w-4xl phone-landscape:max-w-none gap-2 rounded-xl bg-gray-900/85 px-4 py-3 shadow-lg sm:px-6">
                         <p role="status" className="text-sm">
                             {t('study.progress', { current: index + 1, total: numbers.length })}
                         </p>
