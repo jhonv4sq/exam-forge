@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getControl, getEmptyResponse, getSolution, grade, isComplete, type Response } from '../utils/grade'
 import type { Question } from '../utils/loadExam'
+import type { AnswerResult } from '../utils/progress'
 import AnswerArea from './answers/AnswerArea'
 import Button from './Button'
 import ExamImage from './ExamImage'
@@ -14,7 +15,7 @@ type AnswerFormProps = {
     question: Question
     /** In a round the first answer is final and, once given, this button goes to the next question */
     nextText?: string
-    onNext?: (isCorrect: boolean) => void
+    onNext?: (result: AnswerResult) => void
     /** Hides the solution and the result: the user answers and goes to the next question */
     isExam?: boolean
 }
@@ -43,6 +44,8 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
     const [response, setResponse] = useState(() => getEmptyResponse(question))
     const [isAnswered, setIsAnswered] = useState(false)
     const [isSolutionShown, setIsSolutionShown] = useState(false)
+    // Hiding the solution again does not change that it was seen
+    const [isAssisted, setIsAssisted] = useState(false)
     // The solution can be seen without answering. The user's answer is kept for when it is hidden
     const isRevealed = isSolutionShown && !isAnswered
     const shownResponse = isRevealed ? getSolution(question) : response
@@ -58,23 +61,29 @@ const AnswerForm = ({ exam, number, question, nextText, onNext, isExam = false }
         setResponse(getEmptyResponse(question))
         setIsAnswered(false)
         setIsSolutionShown(false)
+        setIsAssisted(false)
     }
 
     const toggleSolution = () => {
+        if (!isAnswered) setIsAssisted(true)
         // Outside a round, hiding the solution lets the user change the answer
         if (isSolutionShown && !onNext) setIsAnswered(false)
         setIsSolutionShown(!isSolutionShown)
+    }
+
+    const goToNext = () => {
+        onNext?.({ isCorrect, correctPoints: correct, totalPoints: total, assisted: isAssisted })
     }
 
     const canContinue = isAnswered || isExam
     const mainButton = !canContinue
         ? { text: t('question.check'), onClick: check }
         : onNext
-          ? { text: nextText, onClick: () => onNext(isCorrect) }
+          ? { text: nextText, onClick: goToNext }
           : { text: t('question.retry'), onClick: retry }
 
     return (
-        <div className="mx-auto grid max-w-4xl phone-landscape:max-w-none gap-4">
+        <div className="mx-auto grid w-full max-w-4xl phone-landscape:max-w-none gap-4">
             <article className={PANEL}>
                 <h1 className="mb-3 text-lg font-bold text-blue-300">{t('question.title', { number })}</h1>
                 <QuestionText

@@ -1,19 +1,23 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import ExamNavbar from '../components/ExamNavbar'
 import Layout from '../components/Layout'
-import { createRound, getPoints, type Round } from '../utils/round'
+import StartRoundDialogs from '../components/StartRoundDialogs'
+import { createRound } from '../utils/round'
+import useProgress from '../utils/useProgress'
+import useStartRound from '../utils/useStartRound'
 
 const Score = () => {
     const { t, i18n } = useTranslation('global')
     const { exam: name = '' } = useParams()
-    const navigate = useNavigate()
-    const round = useLocation().state as Round | null
-    const encodedName = encodeURIComponent(name)
-    const evaluation = `/evaluation/${encodedName}`
+    const { state } = useLocation()
+    const { history } = useProgress(name).progress
+    const { start, conflict, saveError } = useStartRound(name)
+    const round = history.find(({ id }) => id === state?.id)
+    const evaluation = `/evaluation/${encodeURIComponent(name)}`
 
     useEffect(() => {
         window.scrollTo(0, 0)
@@ -22,10 +26,8 @@ const Score = () => {
     // Without a finished round there is no score
     if (!round) return <Navigate to={evaluation} replace />
 
-    const { numbers, failed } = round
-    const points = getPoints(round).toLocaleString(i18n.resolvedLanguage, { maximumFractionDigits: 2 })
-
-    const repeatFailed = () => navigate(`/study/${encodedName}`, { state: createRound(failed) })
+    const { failed, correctCount, score } = round
+    const points = score.toLocaleString(i18n.resolvedLanguage, { maximumFractionDigits: 2 })
 
     return (
         <Layout navbar={<ExamNavbar evaluation={evaluation} />}>
@@ -42,7 +44,7 @@ const Score = () => {
                         <div className="rounded-lg border border-emerald-400 bg-emerald-400/10 p-3">
                             <dt className="text-sm">{t('score.correct')}</dt>
                             <dd className="text-2xl font-bold text-emerald-300">
-                                {numbers.length - failed.length}
+                                {correctCount}
                             </dd>
                         </div>
                         <div className="rounded-lg border border-red-400 bg-red-400/10 p-3">
@@ -73,12 +75,13 @@ const Score = () => {
                             <Button
                                 text={t('score.repeat')}
                                 className="min-h-11 bg-blue-600 text-white hover:bg-blue-500"
-                                onClick={repeatFailed}
+                                onClick={() => start(createRound(failed))}
                             />
                         </>
                     )}
                 </Card.Body>
             </Card>
+            <StartRoundDialogs conflict={conflict} saveError={saveError} />
         </Layout>
     )
 }

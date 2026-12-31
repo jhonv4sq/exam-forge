@@ -1,18 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Input from '../components/Input'
 import Layout from '../components/Layout'
 import Navbar from '../components/Navbar'
+import PendingRound from '../components/PendingRound'
 import QuestionCard from '../components/QuestionCard'
 import RoundDialog from '../components/RoundDialog'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
+import StartRoundDialogs from '../components/StartRoundDialogs'
+import StorageNotice from '../components/StorageNotice'
+import StudyProgress from '../components/StudyProgress'
 import SweetAlert from '../components/SweetAlert'
-import { createExamRound, EXAM_QUESTIONS, type Round } from '../utils/round'
+import { createExamRound, EXAM_QUESTIONS } from '../utils/round'
 import useExam from '../utils/useExam'
+import useProgress from '../utils/useProgress'
+import useStartRound from '../utils/useStartRound'
 
 const MENU_ID = 'evaluation-menu'
 
@@ -23,8 +29,10 @@ const Evaluation = () => {
     const { t } = useTranslation('global')
     const { exam: name = '' } = useParams()
     const { hash } = useLocation()
-    const navigate = useNavigate()
     const { exam, isLoading } = useExam(name)
+    const stored = useProgress(name)
+    const { activeRound } = stored.progress
+    const { start, resume, abandon, conflict, saveError } = useStartRound(name)
     const [menuOpen, setMenuOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
     const [isRoundDialogOpen, setIsRoundDialogOpen] = useState(false)
     const [isExamDialogOpen, setIsExamDialogOpen] = useState(false)
@@ -77,14 +85,6 @@ const Evaluation = () => {
     }
 
     const numbers = questions.map(([number]) => number)
-
-    const startExam = () => {
-        navigate(`/exam/${encodeURIComponent(name)}`, { state: createExamRound(numbers) })
-    }
-
-    const startRound = (round: Round) => {
-        navigate(`/study/${encodeURIComponent(name)}`, { state: round })
-    }
 
     const navbar = (
         <>
@@ -156,7 +156,7 @@ const Evaluation = () => {
             {isRoundDialogOpen && (
                 <RoundDialog
                     numbers={numbers}
-                    onStart={startRound}
+                    onStart={start}
                     onClose={() => setIsRoundDialogOpen(false)}
                 />
             )}
@@ -166,7 +166,7 @@ const Evaluation = () => {
                     icon="question"
                     confirmText={t('exam.start')}
                     cancelText={t('exam.cancel')}
-                    onConfirm={startExam}
+                    onConfirm={() => start(createExamRound(numbers))}
                     onClose={() => setIsExamDialogOpen(false)}
                 >
                     <p className="text-center">
@@ -174,6 +174,7 @@ const Evaluation = () => {
                     </p>
                 </SweetAlert>
             )}
+            <StartRoundDialogs conflict={conflict} saveError={saveError} />
         </>
     )
 
@@ -214,6 +215,15 @@ const Evaluation = () => {
                             : t('evaluation.count', { count: questions.length })}
                     </p>
                 </header>
+                <StorageNotice exam={name} stored={stored} />
+                {activeRound && (
+                    <PendingRound
+                        round={activeRound}
+                        onResume={() => resume(activeRound)}
+                        onAbandon={() => abandon(activeRound.id)}
+                    />
+                )}
+                <StudyProgress numbers={numbers} progress={stored.progress} onStart={start} />
                 {visible.length === 0 && (
                     <p className="rounded-xl bg-gray-900/85 p-4 shadow-lg sm:p-6">
                         {t('evaluation.no-results')}

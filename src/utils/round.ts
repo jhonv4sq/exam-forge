@@ -1,5 +1,9 @@
-/** A study round. It travels in the history state, so reloading the page does not lose it */
+export type RoundMode = 'study' | 'exam'
+
+/** A round of questions. While it is not finished it is saved with the progress of the exam */
 export type Round = {
+    id: string
+    mode: RoundMode
     /** Questions of the round, in the order they are asked */
     numbers: string[]
     /** Position of the current question */
@@ -11,7 +15,18 @@ export type Round = {
 export const EXAM_QUESTIONS = 30
 const BATCH_SIZE = 50
 
-export const createRound = (numbers: string[]): Round => ({ numbers, index: 0, failed: [] })
+export const createId = (): string => {
+    // Browsers only offer randomUUID on https and localhost
+    return crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
+export const createRound = (numbers: string[], mode: RoundMode = 'study'): Round => ({
+    id: createId(),
+    mode,
+    numbers,
+    index: 0,
+    failed: [],
+})
 
 export const shuffle = <T>(items: T[]): T[] => {
     const shuffled = [...items]
@@ -33,10 +48,10 @@ export const getBatches = (numbers: string[]): string[][] => {
 
 /** Random questions of an exam simulation, or all of them if there are not enough */
 export const createExamRound = (numbers: string[]): Round => {
-    return createRound(shuffle(numbers).slice(0, EXAM_QUESTIONS))
+    return createRound(shuffle(numbers).slice(0, EXAM_QUESTIONS), 'exam')
 }
 
 /** Points out of 100: every correct answer is worth 100 / number of questions */
-export const getPoints = ({ numbers, failed }: Round): number => {
+export const getPoints = ({ numbers, failed }: Pick<Round, 'numbers' | 'failed'>): number => {
     return ((numbers.length - failed.length) * 100) / numbers.length
 }
