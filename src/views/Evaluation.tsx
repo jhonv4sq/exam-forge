@@ -10,7 +10,8 @@ import QuestionCard from '../components/QuestionCard'
 import RoundDialog from '../components/RoundDialog'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
-import { createExamRound, type Round } from '../utils/round'
+import SweetAlert from '../components/SweetAlert'
+import { createExamRound, EXAM_QUESTIONS, type Round } from '../utils/round'
 import useExam from '../utils/useExam'
 
 const MENU_ID = 'evaluation-menu'
@@ -26,6 +27,7 @@ const Evaluation = () => {
     const { exam, isLoading } = useExam(name)
     const [menuOpen, setMenuOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
     const [isRoundDialogOpen, setIsRoundDialogOpen] = useState(false)
+    const [isExamDialogOpen, setIsExamDialogOpen] = useState(false)
     // Without an exam there is nothing to filter
     const isMenuVisible = menuOpen && (isLoading || Boolean(exam))
     const hasScrolled = useRef(false)
@@ -120,7 +122,7 @@ const Evaluation = () => {
                     className="min-h-11 px-1.5! py-0! text-base whitespace-nowrap text-white disabled:opacity-60 sm:px-2! sm:text-lg"
                     aria-label={t('navbar.exam')}
                     disabled={!exam}
-                    onClick={startExam}
+                    onClick={() => setIsExamDialogOpen(true)}
                 >
                     <span className="sm:hidden">{t('navbar.exam-short')}</span>
                     <span className="max-sm:hidden">{t('navbar.exam')}</span>
@@ -157,6 +159,20 @@ const Evaluation = () => {
                     onStart={startRound}
                     onClose={() => setIsRoundDialogOpen(false)}
                 />
+            )}
+            {isExamDialogOpen && (
+                <SweetAlert
+                    title={t('exam.ready-title')}
+                    icon="question"
+                    confirmText={t('exam.start')}
+                    cancelText={t('exam.cancel')}
+                    onConfirm={startExam}
+                    onClose={() => setIsExamDialogOpen(false)}
+                >
+                    <p className="text-center">
+                        {t('exam.ready-text', { count: Math.min(EXAM_QUESTIONS, numbers.length) })}
+                    </p>
+                </SweetAlert>
             )}
         </>
     )

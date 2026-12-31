@@ -98,5 +98,12 @@
         "perfect": "¡Has acertado todas las preguntas!",
         "review": "Preguntas que debes repasar",
         "repeat": "Repetir las falladas"
+    },
+    "exam": {
+        "ready-title": "¿Preparado para el examen?",
+        "ready-text_one": "Responderás {{count}} pregunta al azar. El resultado se muestra al terminar.",
+        "ready-text_other": "Responderás {{count}} preguntas al azar. El resultado se muestra al terminar.",
+        "start": "Comenzar",
+        "cancel": "Cancelar"
     }
 }

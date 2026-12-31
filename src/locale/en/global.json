@@ -98,5 +98,12 @@
         "perfect": "You got every question right!",
         "review": "Questions to review",
         "repeat": "Repeat the failed ones"
+    },
+    "exam": {
+        "ready-title": "Ready for the exam?",
+        "ready-text_one": "You will answer {{count}} random question. The result is shown at the end.",
+        "ready-text_other": "You will answer {{count}} random questions. The result is shown at the end.",
+        "start": "Start",
+        "cancel": "Cancel"
     }
 }

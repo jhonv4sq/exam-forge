@@ -8,7 +8,7 @@ export type Round = {
     failed: string[]
 }
 
-const EXAM_QUESTIONS = 30
+export const EXAM_QUESTIONS = 30
 const BATCH_SIZE = 50
 
 export const createRound = (numbers: string[]): Round => ({ numbers, index: 0, failed: [] })

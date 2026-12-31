@@ -60,7 +60,11 @@ const SweetAlert = ({
             color: '#e2e8f0',
             confirmButtonColor: '#2563eb',
             cancelButtonColor: '#475569',
-            customClass: { validationMessage: 'bg-red-950! text-red-200!' },
+            customClass: {
+                // On a phone in landscape the buttons would not fit below the icon
+                icon: '[@media(max-height:30rem)]:hidden!',
+                validationMessage: 'bg-red-950! text-red-200!',
+            },
             reverseButtons: true,
             preConfirm: () => {
                 const error = getError()
