@@ -1,49 +1,50 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import Button from '../components/Button'
 import Card from '../components/Card'
 import Input from '../components/Input'
 import Layout from '../components/Layout'
 import Navbar from '../components/Navbar'
-import Question from '../components/Question'
+import QuestionCard from '../components/QuestionCard'
 import Select from '../components/Select'
 import Sidebar from '../components/Sidebar'
-import { loadExam, type Exam } from '../utils/loadExam'
-
-type Loaded = {
-    name: string
-    exam: Exam | null
-}
+import useExam from '../utils/useExam'
 
 const MENU_ID = 'evaluation-menu'
 
+// Tailwind's lg: from this width the menu sits next to the list instead of covering it
+const WIDE_SCREEN = '(min-width: 64rem)'
+
 const Evaluation = () => {
-    const { t, i18n } = useTranslation('global')
+    const { t } = useTranslation('global')
     const { exam: name = '' } = useParams()
-    const language = i18n.resolvedLanguage ?? 'en'
-    const [loaded, setLoaded] = useState<Loaded>()
-    const [menuOpen, setMenuOpen] = useState(false)
-    const [type, setType] = useState('')
-    const [number, setNumber] = useState('')
+    const { hash } = useLocation()
+    const { exam, isLoading } = useExam(name)
+    const [menuOpen, setMenuOpen] = useState(() => window.matchMedia(WIDE_SCREEN).matches)
+    // Without an exam there is nothing to filter
+    const isMenuVisible = menuOpen && (isLoading || Boolean(exam))
+    const hasScrolled = useRef(false)
 
+    // The filters are copied to the address, so they are kept when coming back from a question
+    const [searchParams, setSearchParams] = useSearchParams()
+    const [filters, setFilters] = useState({
+        type: searchParams.get('type') ?? '',
+        number: searchParams.get('number') ?? '',
+    })
+    const { type, number } = filters
+
+    // Coming back from a question, the list starts at that question
     useEffect(() => {
-        let ignore = false
+        if (!exam || hasScrolled.current) return
+        hasScrolled.current = true
+        if (!hash) return
 
-        loadExam(name, language)
-            .catch(() => null)
-            .then((exam) => {
-                if (!ignore) setLoaded({ name, exam })
-            })
-
-        return () => {
-            ignore = true
-        }
-    }, [name, language])
-
-    // While another language loads, the current questions stay on screen
-    const isLoading = loaded?.name !== name
-    const exam = isLoading ? null : loaded.exam
+        // Twice: the questions nearby only take their real size once they are on screen
+        const scroll = () => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView()
+        scroll()
+        requestAnimationFrame(() => requestAnimationFrame(scroll))
+    }, [exam, hash])
 
     const questions = Object.entries(exam ?? {})
     const isFiltered = Boolean(type || number)
@@ -57,15 +58,16 @@ const Evaluation = () => {
         ]),
     )
 
-    const changeType = (value: string) => {
-        setType(value)
+    const changeFilters = (changes: Partial<typeof filters>) => {
+        const newFilters = { ...filters, ...changes }
+        setFilters(newFilters)
+        setSearchParams(Object.entries(newFilters).filter(([, value]) => value), { replace: true })
         window.scrollTo(0, 0)
     }
 
     const changeNumber = (value: string) => {
         // Digits only, without leading zeros, as in the numbers of the questions
-        setNumber(value.replace(/\D/g, '').replace(/^0+/, ''))
-        window.scrollTo(0, 0)
+        changeFilters({ number: value.replace(/\D/g, '').replace(/^0+/, '') })
     }
 
     const navbar = (
@@ -75,7 +77,7 @@ const Evaluation = () => {
                     <Button
                         className="min-h-11 px-2.5! py-0! text-white disabled:opacity-60"
                         aria-label={t('evaluation.menu')}
-                        aria-expanded={menuOpen}
+                        aria-expanded={isMenuVisible}
                         aria-controls={MENU_ID}
                         disabled={!exam}
                         onClick={() => setMenuOpen(!menuOpen)}
@@ -100,7 +102,7 @@ const Evaluation = () => {
             <Sidebar
                 id={MENU_ID}
                 label={t('evaluation.menu')}
-                open={menuOpen}
+                open={isMenuVisible}
                 onClose={() => setMenuOpen(false)}
             >
                 <div className="grid gap-4">
@@ -118,16 +120,19 @@ const Evaluation = () => {
                         values={types}
                         placeholder={t('evaluation.all-types')}
                         value={type}
-                        onChange={(event) => changeType(event.target.value)}
+                        onChange={(event) => changeFilters({ type: event.target.value })}
                     />
                 </div>
             </Sidebar>
         </>
     )
 
+    // Also while loading, so the list does not move when it appears
+    const menuSpace = `transition-[padding] duration-200 ${isMenuVisible ? 'lg:pl-72' : ''}`
+
     if (isLoading) {
         return (
-            <Layout navbar={navbar}>
+            <Layout navbar={navbar} className={menuSpace}>
                 <p role="status">{t('evaluation.loading')}</p>
             </Layout>
         )
@@ -149,10 +154,7 @@ const Evaluation = () => {
     }
 
     return (
-        <Layout
-            navbar={navbar}
-            className={`items-start transition-[padding] duration-200 ${menuOpen ? 'lg:pl-72' : ''}`}
-        >
+        <Layout navbar={navbar} className={`items-start ${menuSpace}`}>
             <div className="mx-auto grid max-w-4xl gap-4">
                 <header className="rounded-xl bg-gray-900/85 p-4 shadow-lg sm:p-6">
                     <h1 className="text-xl font-bold wrap-anywhere">{name}</h1>
@@ -169,8 +171,8 @@ const Evaluation = () => {
                 )}
                 <ol className="grid gap-4">
                     {visible.map(([number, { question }]) => (
-                        <li key={number} className="min-w-0">
-                            <Question exam={name} number={number} text={question} />
+                        <li key={number} id={`question-${number}`} className="min-w-0 scroll-mt-20">
+                            <QuestionCard exam={name} number={number} text={question} />
                         </li>
                     ))}
                 </ol>

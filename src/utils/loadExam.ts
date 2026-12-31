@@ -2,7 +2,20 @@ export type Question = {
     question: string
     options: {
         type: string
+        subtype?: string
+        /** Original answer area, without the solution */
+        image?: string
+        /** Original answer area with the solution: show it only after answering */
+        answer_image?: string
+        /** Options by key; in some hotspots, options by group */
+        answers: Record<string, string | boolean | Record<string, string>>
     }
+    /** One key, several keys, or a key (or true/false) for each group */
+    answer: string | string[] | Record<string, string | boolean>
+    alert?: string
+    explanation?: string
+    incorrects_explanation?: string
+    referencies?: string
 }
 
 /** Questions by number, in the order they appear in the exam */

@@ -1,6 +1,7 @@
 {
     "navbar": {
-        "home": "Inicio"
+        "home": "Inicio",
+        "evaluation": "Preguntas"
     },
     "home": {
         "header": "Elige el examen que quieres estudiar",
@@ -10,10 +11,8 @@
         "submit": "Comenzar"
     },
     "evaluation": {
-        "question": "Pregunta {{number}}",
         "count_one": "{{count}} pregunta",
         "count_other": "{{count}} preguntas",
-        "image": "Imagen de la pregunta {{number}}",
         "loading": "Cargando preguntas...",
         "not-found": "No se ha podido cargar este examen.",
         "back": "Volver al inicio",
@@ -33,5 +32,41 @@
         "number": "Número de pregunta",
         "number-example": "Ej.: 25",
         "no-results": "Ninguna pregunta coincide con los filtros."
+    },
+    "question": {
+        "title": "Pregunta {{number}}",
+        "image": "Imagen de la pregunta {{number}}",
+        "answer": "Tu respuesta",
+        "options": "Opciones",
+        "yes": "Sí",
+        "no": "No",
+        "select": "Seleccionar...",
+        "check": "Comprobar",
+        "retry": "Reintentar",
+        "correct": "Correcta",
+        "incorrect": "Incorrecta",
+        "solution": "La correcta es:",
+        "result-correct": "Respuesta correcta",
+        "result-incorrect": "Respuesta incorrecta",
+        "score": "({{correct}} de {{total}})",
+        "alert": "Aviso sobre esta pregunta",
+        "explanation": "Explicación",
+        "incorrects-explanation": "Por qué las demás no son correctas",
+        "answer-image": "Solución en el examen original",
+        "answer-image-of": "Solución de la pregunta {{number}}",
+        "original-image": "Ver el área de respuesta original",
+        "references": "Referencias",
+        "values": "Valores",
+        "drag-help": "Arrastra cada valor a su destino, o elige un valor y después el destino. Puedes repetir valores.",
+        "empty-target": "Coloca aquí un valor",
+        "steps": "Pasos disponibles",
+        "sort-help": "Elige los pasos necesarios y ponlos en orden. Puedes arrastrarlos o usar los botones. Puede que sobren pasos.",
+        "your-order": "Tu orden",
+        "empty-order": "Todavía no has elegido ningún paso.",
+        "correct-order": "Orden correcto",
+        "move-up": "Subir: {{step}}",
+        "move-down": "Bajar: {{step}}",
+        "remove": "Quitar: {{step}}",
+        "not-found": "No se ha encontrado esta pregunta."
     }
 }

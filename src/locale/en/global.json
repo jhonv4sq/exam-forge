@@ -1,6 +1,7 @@
 {
     "navbar": {
-        "home": "Home"
+        "home": "Home",
+        "evaluation": "Questions"
     },
     "home": {
         "header": "Choose the exam you want to study",
@@ -10,10 +11,8 @@
         "submit": "Start"
     },
     "evaluation": {
-        "question": "Question {{number}}",
         "count_one": "{{count}} question",
         "count_other": "{{count}} questions",
-        "image": "Image for question {{number}}",
         "loading": "Loading questions...",
         "not-found": "This exam could not be loaded.",
         "back": "Back to home",
@@ -33,5 +32,41 @@
         "number": "Question number",
         "number-example": "E.g. 25",
         "no-results": "No questions match the filters."
+    },
+    "question": {
+        "title": "Question {{number}}",
+        "image": "Image for question {{number}}",
+        "answer": "Your answer",
+        "options": "Options",
+        "yes": "Yes",
+        "no": "No",
+        "select": "Select...",
+        "check": "Check",
+        "retry": "Try again",
+        "correct": "Correct",
+        "incorrect": "Incorrect",
+        "solution": "The correct one is:",
+        "result-correct": "Correct answer",
+        "result-incorrect": "Incorrect answer",
+        "score": "({{correct}} of {{total}})",
+        "alert": "Note about this question",
+        "explanation": "Explanation",
+        "incorrects-explanation": "Why the others are not correct",
+        "answer-image": "Solution in the original exam",
+        "answer-image-of": "Solution for question {{number}}",
+        "original-image": "Show the original answer area",
+        "references": "References",
+        "values": "Values",
+        "drag-help": "Drag each value to its target, or choose a value and then the target. Values can be reused.",
+        "empty-target": "Place a value here",
+        "steps": "Available steps",
+        "sort-help": "Choose the steps you need and put them in order. You can drag them or use the buttons. Some steps may not be needed.",
+        "your-order": "Your order",
+        "empty-order": "You have not chosen any steps yet.",
+        "correct-order": "Correct order",
+        "move-up": "Move up: {{step}}",
+        "move-down": "Move down: {{step}}",
+        "remove": "Remove: {{step}}",
+        "not-found": "This question could not be found."
     }
 }
